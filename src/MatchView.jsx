@@ -121,7 +121,7 @@ function Scoreboard({ data }) {
             <span className="board-time">{time(f.kickoff)}</span>
           )}
           <span className="board-status">
-            {LIVE.has(s) ? `Live ${f.status.elapsed}'` : FINISHED.has(s) ? 'Full time' : longDate(f.kickoff)}
+            {LIVE.has(s) ? (f.status.elapsed != null ? `Live ${f.status.elapsed}'` : 'Live') : FINISHED.has(s) ? 'Full time' : longDate(f.kickoff)}
           </span>
         </div>
         <div className="board-team">

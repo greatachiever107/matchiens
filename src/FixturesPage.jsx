@@ -25,7 +25,7 @@ function dayLabel(iso, today) {
 
 function StatusCell({ f }) {
   const s = f.status.short;
-  if (LIVE.has(s)) return <span className="status live">{s === 'HT' ? 'HT' : `${f.status.elapsed}'`}</span>;
+  if (LIVE.has(s)) return <span className="status live">{s === 'HT' ? 'HT' : f.status.elapsed != null ? `${f.status.elapsed}'` : 'LIVE'}</span>;
   if (FINISHED.has(s)) return <span className="status done">FT</span>;
   if (s === 'NS' || s === 'TBD') return <span className="status">{time(f.kickoff)}</span>;
   return <span className="status muted">{s}</span>;

@@ -1,0 +1,47 @@
+# Render Blueprint for the Matchiens API server.
+# In Render: New > Blueprint, pick this repo. You'll be asked for the values marked sync: false.
+services:
+  - type: web
+    name: matchiens-api
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: API_FOOTBALL_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: TIMEZONE
+        value: Africa/Nairobi
+      - key: MIN_REQUEST_GAP_MS
+        value: "1200"
+      - key: ANALYSES_PER_HOUR
+        value: "20"
+      - key: ENGINE_URL
+        sync: false          # Python engine URL; leave empty to use the built-in baseline
+      - key: ENGINE_SERVICE_KEY
+        sync: false
+
+  # Python prediction engine (Docker). Build context is the repo root.
+  - type: web
+    name: matchiens-engine
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./python-engine/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOW_DEMO_PREDICTIONS
+        value: "false"
+      - key: ENGINE_SERVICE_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_JWT_SECRET
+        sync: false

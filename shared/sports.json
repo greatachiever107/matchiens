@@ -1,0 +1,29 @@
+{
+  "_comment": "Single source of truth for supported sports. Read by Express (server/sports.js) and the Python engine. dataStatus: 'active' = a data provider is wired in; 'awaiting_provider' = interface planned, no verified data source yet, so NO predictions are generated. modelStatus: 'baseline' = statistical (non-trained) model; 'none' = no model; 'trained' is only set by the Python engine registry after a validated training run.",
+  "sports": [
+    { "id": "football", "name": "Football", "icon": "football", "provider": "API-Football", "dataStatus": "active", "modelStatus": "baseline", "baselineModel": "Poisson goals model (rolling averages, not machine-learning trained)",
+      "formats": [ {"id": "11v11", "name": "11-a-side", "dataStatus": "active"}, {"id": "7v7", "name": "7-a-side", "dataStatus": "awaiting_provider"}, {"id": "5v5", "name": "5-a-side", "dataStatus": "awaiting_provider"} ],
+      "targets": ["match_result", "both_teams_to_score", "total_goals", "expected_goals", "scorelines"] },
+    { "id": "basketball", "name": "Basketball", "icon": "activity", "dataStatus": "awaiting_provider", "modelStatus": "none",
+      "formats": [ {"id": "5v5", "name": "5v5", "dataStatus": "awaiting_provider"}, {"id": "3x3", "name": "3x3", "dataStatus": "awaiting_provider"} ],
+      "targets": ["winner", "total_points", "team_points", "point_difference"] },
+    { "id": "tennis", "name": "Tennis", "icon": "activity", "dataStatus": "awaiting_provider", "modelStatus": "none",
+      "formats": [ {"id": "singles", "name": "Singles", "dataStatus": "awaiting_provider"}, {"id": "doubles", "name": "Doubles", "dataStatus": "awaiting_provider"} ],
+      "targets": ["winner", "set_outcomes", "score"] },
+    { "id": "esports", "name": "Esports (EA SPORTS FC)", "icon": "zap", "dataStatus": "awaiting_provider", "modelStatus": "none",
+      "formats": [ {"id": "ea_fc_1v1", "name": "EA SPORTS FC 1v1", "dataStatus": "awaiting_provider"}, {"id": "fifa_tournament", "name": "FIFA tournaments", "dataStatus": "awaiting_provider"} ],
+      "targets": ["winner", "score"], "note": "Virtual football is modelled separately from professional football." },
+    { "id": "cricket", "name": "Cricket", "icon": "activity", "dataStatus": "awaiting_provider", "modelStatus": "none",
+      "formats": [ {"id": "t20", "name": "T20", "dataStatus": "awaiting_provider"}, {"id": "odi", "name": "ODI", "dataStatus": "awaiting_provider"}, {"id": "test", "name": "Test", "dataStatus": "awaiting_provider"} ],
+      "targets": ["winner", "expected_runs"] },
+    { "id": "volleyball", "name": "Volleyball", "icon": "activity", "dataStatus": "awaiting_provider", "modelStatus": "none",
+      "formats": [ {"id": "indoor", "name": "Indoor", "dataStatus": "awaiting_provider"}, {"id": "beach", "name": "Beach", "dataStatus": "awaiting_provider"} ],
+      "targets": ["winner", "set_outcomes"] },
+    { "id": "rugby", "name": "Rugby", "icon": "flag", "dataStatus": "awaiting_provider", "modelStatus": "none",
+      "formats": [ {"id": "union", "name": "Union", "dataStatus": "awaiting_provider"}, {"id": "league", "name": "League", "dataStatus": "awaiting_provider"}, {"id": "sevens", "name": "Sevens", "dataStatus": "awaiting_provider"} ],
+      "targets": ["winner", "expected_points", "score_difference"] },
+    { "id": "other", "name": "Other sports", "icon": "trophy", "dataStatus": "awaiting_provider", "modelStatus": "none",
+      "formats": [ {"id": "baseball", "name": "Baseball", "dataStatus": "awaiting_provider"}, {"id": "ice_hockey", "name": "Ice hockey", "dataStatus": "awaiting_provider"}, {"id": "handball", "name": "Handball", "dataStatus": "awaiting_provider"}, {"id": "table_tennis", "name": "Table tennis", "dataStatus": "awaiting_provider"}, {"id": "badminton", "name": "Badminton", "dataStatus": "awaiting_provider"}, {"id": "mma", "name": "MMA", "dataStatus": "awaiting_provider"}, {"id": "boxing", "name": "Boxing", "dataStatus": "awaiting_provider"}, {"id": "motorsport", "name": "Motorsport", "dataStatus": "awaiting_provider"}, {"id": "athletics", "name": "Athletics", "dataStatus": "awaiting_provider"} ],
+      "targets": [] }
+  ]
+}

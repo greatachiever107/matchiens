@@ -1,0 +1,1577 @@
+{
+  "data_file": "data/processed/football_matches.csv.gz",
+  "n_matches": 3180,
+  "targets": {
+    "result": {
+      "target": "result",
+      "classes": [
+        "home",
+        "draw",
+        "away"
+      ],
+      "n_test": 1631,
+      "folds": [
+        {
+          "test_season": "2223",
+          "val_season": "2122",
+          "train_rows": 1065,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 1.0
+            },
+            "temperature": 1.15
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 1.1
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.2
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.05
+          }
+        },
+        {
+          "test_season": "2324",
+          "val_season": "2223",
+          "train_rows": 1440,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 1.125
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 1.175
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.35
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.15
+          }
+        },
+        {
+          "test_season": "2425",
+          "val_season": "2324",
+          "train_rows": 1815,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 1.0
+            },
+            "temperature": 0.875
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 1.0
+            },
+            "temperature": 0.975
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.0
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 10
+            },
+            "temperature": 1.0
+          }
+        },
+        {
+          "test_season": "2526",
+          "val_season": "2425",
+          "train_rows": 2190,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 1.075
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 1.2
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 3,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.175
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 10
+            },
+            "temperature": 1.1
+          }
+        },
+        {
+          "test_season": "2627",
+          "val_season": "2526",
+          "train_rows": 2565,
+          "val_rows": 375,
+          "test_rows": 131,
+          "logreg_window": {
+            "params": {
+              "C": 0.1
+            },
+            "temperature": 1.175
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 1.25
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.35
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.225
+          }
+        }
+      ],
+      "candidates": {
+        "poisson_baseline": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 1.0218734691561886,
+            "brier": 0.6122678105664299,
+            "accuracy": 0.49540159411404044,
+            "precision_macro": 0.32432750290896756,
+            "recall_macro": 0.4286537596818219,
+            "f1_macro": 0.369219326100602,
+            "ece": 0.015071670609617031
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.021125089123214,
+            "2324": 0.9866971633861515,
+            "2425": 1.0105378486816967,
+            "2526": 1.0506201928771692,
+            "2627": 1.0748703657874576
+          }
+        },
+        "class_frequency_prior": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 1.0716060659706266,
+            "brier": 0.6481971626278409,
+            "accuracy": 0.44206008583690987,
+            "precision_macro": 0.1473533619456366,
+            "recall_macro": 0.3333333333333333,
+            "f1_macro": 0.2043650793650794,
+            "ece": 0.0014479731061591283
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.0559958070321667,
+            "2324": 1.0550989507112052,
+            "2425": 1.0778112440567809,
+            "2526": 1.0872066625804964,
+            "2627": 1.1011240034759413
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.04973259681443781,
+            "ci95": [
+              0.03418642798535972,
+              0.06411148265660109
+            ],
+            "significant": true
+          }
+        },
+        "logreg_window": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 1.0174978852456766,
+            "brier": 0.6092016398648364,
+            "accuracy": 0.4984671980380135,
+            "precision_macro": 0.32584672173907303,
+            "recall_macro": 0.42545551270115706,
+            "f1_macro": 0.36740639297830624,
+            "ece": 0.02551539740417211
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.0172898589338542,
+            "2324": 0.9678892696260627,
+            "2425": 1.0178546698606552,
+            "2526": 1.0407953155969751,
+            "2627": 1.0923903288482333
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.004375583910511905,
+            "ci95": [
+              -0.012774953423067519,
+              0.003752399972903627
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "logreg_window+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 1.0175267943936819,
+            "brier": 0.6093989260914011,
+            "accuracy": 0.4984671980380135,
+            "precision_macro": 0.32584672173907303,
+            "recall_macro": 0.42545551270115706,
+            "f1_macro": 0.36740639297830624,
+            "ece": 0.025910520394324083
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.013487957406495,
+            "2324": 0.97120700155438,
+            "2425": 1.0229507962569029,
+            "2526": 1.0397245553001448,
+            "2627": 1.0826132458921676
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.00434667476250686,
+            "ci95": [
+              -0.012425544912173524,
+              0.003913287706769122
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "logreg_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.9974401931036395,
+            "brier": 0.5961741531976505,
+            "accuracy": 0.513182096873084,
+            "precision_macro": 0.33623710363425857,
+            "recall_macro": 0.4390211464290464,
+            "f1_macro": 0.3793125819363392,
+            "ece": 0.04516284229868647
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.9982927359842348,
+            "2324": 0.9371729520839341,
+            "2425": 1.004627203169128,
+            "2526": 1.0256287077488158,
+            "2627": 1.0662546208568238
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.024433276052549056,
+            "ci95": [
+              -0.03661252760840837,
+              -0.011771547164152121
+            ],
+            "significant": true
+          },
+          "gate": {
+            "passes": true,
+            "reasons": [
+              "passed all deployment gates"
+            ]
+          }
+        },
+        "logreg_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.9959067184811239,
+            "brier": 0.5950052940196846,
+            "accuracy": 0.513182096873084,
+            "precision_macro": 0.33623710363425857,
+            "recall_macro": 0.4390211464290464,
+            "f1_macro": 0.3793125819363392,
+            "ece": 0.029272347791484854
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.9952430456003966,
+            "2324": 0.9407702152892751,
+            "2425": 1.006605282863218,
+            "2526": 1.0196632230477605,
+            "2627": 1.057009124369994
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.025966750675064834,
+            "ci95": [
+              -0.03670412537726903,
+              -0.014518838032860495
+            ],
+            "significant": true
+          },
+          "gate": {
+            "passes": true,
+            "reasons": [
+              "passed all deployment gates"
+            ]
+          }
+        },
+        "hgb_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 1.007555337775195,
+            "brier": 0.5999672039360194,
+            "accuracy": 0.5229920294297977,
+            "precision_macro": 0.4103824290101838,
+            "recall_macro": 0.44622139646673986,
+            "f1_macro": 0.3873155111242568,
+            "ece": 0.03578502060457176
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.0232628900297256,
+            "2324": 0.9471597180954502,
+            "2425": 0.9809893246695439,
+            "2526": 1.0571249924071193,
+            "2627": 1.0696290760355227
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.014318131380993578,
+            "ci95": [
+              -0.02888900179797251,
+              0.0002615714559123609
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise"
+            ]
+          }
+        },
+        "hgb_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 1.0027291049554934,
+            "brier": 0.597805385266646,
+            "accuracy": 0.5229920294297977,
+            "precision_macro": 0.4103824290101838,
+            "recall_macro": 0.44622139646673986,
+            "f1_macro": 0.3873155111242568,
+            "ece": 0.02882014000637069
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.0134684168742778,
+            "2324": 0.9518252444593339,
+            "2425": 0.9809893246695439,
+            "2526": 1.045479373194811,
+            "2627": 1.0575594311692549
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.01914436420069516,
+            "ci95": [
+              -0.031345896398037296,
+              -0.00708864574267585
+            ],
+            "significant": true
+          },
+          "gate": {
+            "passes": true,
+            "reasons": [
+              "passed all deployment gates"
+            ]
+          }
+        },
+        "random_forest_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 1.0013761179761667,
+            "brier": 0.5982088187587397,
+            "accuracy": 0.51931330472103,
+            "precision_macro": 0.3403206243737806,
+            "recall_macro": 0.44611428824755067,
+            "f1_macro": 0.3852410901467505,
+            "ece": 0.029855736642410036
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.0037386164952486,
+            "2324": 0.9504662877516429,
+            "2425": 0.9896094188925545,
+            "2526": 1.0376128991516582,
+            "2627": 1.070299542442472
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.020497351180022,
+            "ci95": [
+              -0.0315531947401952,
+              -0.009317163247185367
+            ],
+            "significant": true
+          },
+          "gate": {
+            "passes": true,
+            "reasons": [
+              "passed all deployment gates"
+            ]
+          }
+        },
+        "random_forest_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.9998741842858148,
+            "brier": 0.5970854745653021,
+            "accuracy": 0.51931330472103,
+            "precision_macro": 0.3403206243737806,
+            "recall_macro": 0.44611428824755067,
+            "f1_macro": 0.3852410901467505,
+            "ece": 0.016409554760435544
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.002535333460101,
+            "2324": 0.9529299536966152,
+            "2425": 0.9896094188925543,
+            "2526": 1.0327686732461585,
+            "2627": 1.0618589872853292
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.021999284870373784,
+            "ci95": [
+              -0.032095482118568976,
+              -0.01186262968460059
+            ],
+            "significant": true
+          },
+          "gate": {
+            "passes": true,
+            "reasons": [
+              "passed all deployment gates"
+            ]
+          }
+        },
+        "ensemble_mean_of_3": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.9967721691357043,
+            "brier": 0.5951545501390952,
+            "accuracy": 0.5242182709993869,
+            "precision_macro": 0.3434959817120524,
+            "recall_macro": 0.44848289096194405,
+            "f1_macro": 0.3874952593821099,
+            "ece": 0.029187324843637154
+          },
+          "log_loss_by_test_season": {
+            "2223": 1.0004942819674694,
+            "2324": 0.9406242206025378,
+            "2425": 0.9862395851821366,
+            "2526": 1.035419345255968,
+            "2627": 1.0663654235289437
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.025101300020484423,
+            "ci95": [
+              -0.036880789148815964,
+              -0.013427362554711499
+            ],
+            "significant": true
+          },
+          "gate": {
+            "passes": true,
+            "reasons": [
+              "passed all deployment gates"
+            ]
+          }
+        }
+      }
+    },
+    "btts": {
+      "target": "btts",
+      "classes": [
+        "no",
+        "yes"
+      ],
+      "n_test": 1631,
+      "folds": [
+        {
+          "test_season": "2223",
+          "val_season": "2122",
+          "train_rows": 1065,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 2.0
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 2.0
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 2.0
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 2.0
+          }
+        },
+        {
+          "test_season": "2324",
+          "val_season": "2223",
+          "train_rows": 1440,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 2.0
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 2.0
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 2.0
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 2.0
+          }
+        },
+        {
+          "test_season": "2425",
+          "val_season": "2324",
+          "train_rows": 1815,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 1.0
+            },
+            "temperature": 1.075
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 1.0
+            },
+            "temperature": 1.0
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.15
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 2.0
+          }
+        },
+        {
+          "test_season": "2526",
+          "val_season": "2425",
+          "train_rows": 2190,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 0.625
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 0.65
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.925
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.375
+          }
+        },
+        {
+          "test_season": "2627",
+          "val_season": "2526",
+          "train_rows": 2565,
+          "val_rows": 375,
+          "test_rows": 131,
+          "logreg_window": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 0.675
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 0.725
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.05
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.35
+          }
+        }
+      ],
+      "candidates": {
+        "poisson_baseline": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.692010694444004,
+            "brier": 0.4984255203786927,
+            "accuracy": 0.5481299816063765,
+            "precision_macro": 0.516611588455607,
+            "recall_macro": 0.5115343782602976,
+            "f1_macro": 0.48626188934547965,
+            "ece": 0.03683314776508946
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.7087682868583709,
+            "2324": 0.6709151031123218,
+            "2425": 0.6893187639684696,
+            "2526": 0.6902928569785293,
+            "2627": 0.7170520117865357
+          }
+        },
+        "class_frequency_prior": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6916222475731584,
+            "brier": 0.4984759140968433,
+            "accuracy": 0.5027590435315757,
+            "precision_macro": 0.49749829738933027,
+            "recall_macro": 0.4974713093813963,
+            "f1_macro": 0.4971669713526728,
+            "ece": 0.047014227899052616
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6932638243968239,
+            "2324": 0.6931471805599454,
+            "2425": 0.6919691835892796,
+            "2526": 0.6883913205451005,
+            "2627": 0.6908135105545083
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.0003884468708454752,
+            "ci95": [
+              -0.01095490569602893,
+              0.00964967456593194
+            ],
+            "significant": false
+          }
+        },
+        "logreg_window": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6929884970656187,
+            "brier": 0.4997718319337738,
+            "accuracy": 0.5346413243408952,
+            "precision_macro": 0.5194200478476582,
+            "recall_macro": 0.5185024277265649,
+            "f1_macro": 0.5169655109982492,
+            "ece": 0.012742108359246284
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6986622601249073,
+            "2324": 0.693249348012203,
+            "2425": 0.6912906064210123,
+            "2526": 0.6878033353211142,
+            "2627": 0.6957034924374828
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.0009778026216146936,
+            "ci95": [
+              -0.008710360529856647,
+              0.010100840284090187
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "logreg_window+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6918937364497076,
+            "brier": 0.4987153252997007,
+            "accuracy": 0.5346413243408952,
+            "precision_macro": 0.5194200478476582,
+            "recall_macro": 0.5185024277265649,
+            "f1_macro": 0.5169655109982492,
+            "ece": 0.01496937658911315
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6947351219925691,
+            "2324": 0.6925274292138035,
+            "2425": 0.6910515895772924,
+            "2526": 0.6866525048892812,
+            "2627": 0.6993602444436517
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.000116957994296329,
+            "ci95": [
+              -0.009338558319392204,
+              0.008807368156898506
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "logreg_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6931862378798591,
+            "brier": 0.49997556036732277,
+            "accuracy": 0.5352544451256898,
+            "precision_macro": 0.519423129735231,
+            "recall_macro": 0.5183930500016828,
+            "f1_macro": 0.5165271868351896,
+            "ece": 0.009055328605100194
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6990737439929017,
+            "2324": 0.6937920426677332,
+            "2425": 0.6917646295118574,
+            "2526": 0.6870055775206335,
+            "2627": 0.6963607354742608
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.0011755434358551205,
+            "ci95": [
+              -0.008508565619161811,
+              0.01027813387876135
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "logreg_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.692053053840708,
+            "brier": 0.49887813196854586,
+            "accuracy": 0.5352544451256898,
+            "precision_macro": 0.519423129735231,
+            "recall_macro": 0.5183930500016828,
+            "f1_macro": 0.5165271868351896,
+            "ece": 0.011678998074546604
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6949353957225594,
+            "2324": 0.6928134712524302,
+            "2425": 0.6917646295118574,
+            "2526": 0.6859309504460767,
+            "2627": 0.6999760550713634
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 4.235939670411375e-05,
+            "ci95": [
+              -0.009333230569775617,
+              0.008973856098512653
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "hgb_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.7015633605567856,
+            "brier": 0.5080726303991804,
+            "accuracy": 0.5095033721643164,
+            "precision_macro": 0.4873547339160722,
+            "recall_macro": 0.48844802951821786,
+            "f1_macro": 0.4833441035972682,
+            "ece": 0.039223755540863874
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.7192929002516779,
+            "2324": 0.7027520771176423,
+            "2425": 0.6971817362800703,
+            "2526": 0.6914095372547772,
+            "2627": 0.6890171525118672
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.009552666112781712,
+            "ci95": [
+              -0.0014405201568750017,
+              0.019844853430212785
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "hgb_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6958780696524712,
+            "brier": 0.5026988349574169,
+            "accuracy": 0.5095033721643164,
+            "precision_macro": 0.4873547339160722,
+            "recall_macro": 0.48844802951821786,
+            "f1_macro": 0.4833441035972682,
+            "ece": 0.02071683265576697
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.7035229765339082,
+            "2324": 0.6955674142635084,
+            "2425": 0.6958963431074362,
+            "2526": 0.6909488189542137,
+            "2627": 0.688941215885731
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.0038673752084672822,
+            "ci95": [
+              -0.006441265286962367,
+              0.013467766299372002
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "random_forest_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.7005126666502179,
+            "brier": 0.5072006535338051,
+            "accuracy": 0.5045984058859595,
+            "precision_macro": 0.4889127699727406,
+            "recall_macro": 0.48932305131727494,
+            "f1_macro": 0.4878436273869706,
+            "ece": 0.04311195663602423
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.7101331253309309,
+            "2324": 0.7021117805091305,
+            "2425": 0.6972754201177845,
+            "2526": 0.6952679079619658,
+            "2627": 0.692676118981498
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.008501972206214053,
+            "ci95": [
+              -0.0017353996486292771,
+              0.018377559749238298
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "random_forest_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6952778556381813,
+            "brier": 0.5021090954707593,
+            "accuracy": 0.5045984058859595,
+            "precision_macro": 0.4889127699727406,
+            "recall_macro": 0.48932305131727494,
+            "f1_macro": 0.4878436273869706,
+            "ece": 0.02271413414371671
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6996508510850716,
+            "2324": 0.6957590364090662,
+            "2425": 0.6936580403723142,
+            "2526": 0.6933946363036996,
+            "2627": 0.6914100838325723
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.0032671611941773398,
+            "ci95": [
+              -0.006677167816766705,
+              0.01292892074889476
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "ensemble_mean_of_3": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6963827979784355,
+            "brier": 0.5031632869951902,
+            "accuracy": 0.5045984058859595,
+            "precision_macro": 0.48454388984509467,
+            "recall_macro": 0.4855759081410682,
+            "f1_macro": 0.48195355126814154,
+            "ece": 0.03274334542095429
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.707046790788295,
+            "2324": 0.69725033032484,
+            "2425": 0.6928838469547891,
+            "2526": 0.68998127995609,
+            "2627": 0.6917137442276573
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": 0.004372103534431569,
+            "ci95": [
+              -0.005307252339432508,
+              0.013541404004290701
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        }
+      }
+    },
+    "over_2_5": {
+      "target": "over_2_5",
+      "classes": [
+        "under",
+        "over"
+      ],
+      "n_test": 1631,
+      "folds": [
+        {
+          "test_season": "2223",
+          "val_season": "2122",
+          "train_rows": 1065,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 2.0
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.01
+            },
+            "temperature": 2.0
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 2.0
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 2.0
+          }
+        },
+        {
+          "test_season": "2324",
+          "val_season": "2223",
+          "train_rows": 1440,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.3
+            },
+            "temperature": 1.15
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.3
+            },
+            "temperature": 1.2
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.35
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.55
+          }
+        },
+        {
+          "test_season": "2425",
+          "val_season": "2324",
+          "train_rows": 1815,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 0.03
+            },
+            "temperature": 0.625
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.03
+            },
+            "temperature": 0.7
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 3,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.125
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 0.675
+          }
+        },
+        {
+          "test_season": "2526",
+          "val_season": "2425",
+          "train_rows": 2190,
+          "val_rows": 375,
+          "test_rows": 375,
+          "logreg_window": {
+            "params": {
+              "C": 1.0
+            },
+            "temperature": 1.325
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.03
+            },
+            "temperature": 1.325
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 2.0
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.425
+          }
+        },
+        {
+          "test_season": "2627",
+          "val_season": "2526",
+          "train_rows": 2565,
+          "val_rows": 375,
+          "test_rows": 131,
+          "logreg_window": {
+            "params": {
+              "C": 1.0
+            },
+            "temperature": 1.65
+          },
+          "logreg_window_elo": {
+            "params": {
+              "C": 0.03
+            },
+            "temperature": 1.375
+          },
+          "hgb_window_elo": {
+            "params": {
+              "max_depth": 2,
+              "learning_rate": 0.03
+            },
+            "temperature": 1.6
+          },
+          "random_forest_window_elo": {
+            "params": {
+              "min_samples_leaf": 25
+            },
+            "temperature": 1.9
+          }
+        }
+      ],
+      "candidates": {
+        "poisson_baseline": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6936381883340057,
+            "brier": 0.4999323004996803,
+            "accuracy": 0.5493562231759657,
+            "precision_macro": 0.5240710998089034,
+            "recall_macro": 0.5198419265470235,
+            "f1_macro": 0.5089235057270445,
+            "ece": 0.04367292932809761
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6924410197513546,
+            "2324": 0.6787856046302835,
+            "2425": 0.6868252212127887,
+            "2526": 0.7125759781301174,
+            "2627": 0.7048736738630484
+          }
+        },
+        "class_frequency_prior": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6880973073738499,
+            "brier": 0.49495247722000246,
+            "accuracy": 0.5683629675045984,
+            "precision_macro": 0.2841814837522992,
+            "recall_macro": 0.5,
+            "f1_macro": 0.3623924941360438,
+            "ece": 0.040289284553417404
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6918475332911433,
+            "2324": 0.680971583698013,
+            "2425": 0.6875174795998406,
+            "2526": 0.6878225611508404,
+            "2627": 0.7002062914069497
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.0055408809601557646,
+            "ci95": [
+              -0.01656219509738173,
+              0.0046367470876875275
+            ],
+            "significant": false
+          }
+        },
+        "logreg_window": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.688976807309957,
+            "brier": 0.49571883100696124,
+            "accuracy": 0.5487431023911711,
+            "precision_macro": 0.5200696422918645,
+            "recall_macro": 0.5155437873884476,
+            "f1_macro": 0.4996265172735761,
+            "ece": 0.01085596598463509
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6884533790023033,
+            "2324": 0.67992322089814,
+            "2425": 0.6874832416389592,
+            "2526": 0.6946422416230662,
+            "2627": 0.7044495537146112
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.0046613810240487994,
+            "ci95": [
+              -0.013782485517911253,
+              0.004042139499957693
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior"
+            ]
+          }
+        },
+        "logreg_window+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6893746536881518,
+            "brier": 0.49596680408490107,
+            "accuracy": 0.5487431023911711,
+            "precision_macro": 0.5200696422918645,
+            "recall_macro": 0.5155437873884476,
+            "f1_macro": 0.4996265172735761,
+            "ece": 0.014694629202937374
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6892284698862134,
+            "2324": 0.6806249480697334,
+            "2425": 0.692038269463417,
+            "2526": 0.6926420226764733,
+            "2627": 0.6978619761789052
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.004263534645854005,
+            "ci95": [
+              -0.013534691806485344,
+              0.004034817811209547
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior"
+            ]
+          }
+        },
+        "logreg_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.686046394432566,
+            "brier": 0.49285298634529323,
+            "accuracy": 0.5536480686695279,
+            "precision_macro": 0.5223211346969943,
+            "recall_macro": 0.5155874583210749,
+            "f1_macro": 0.4917959253552474,
+            "ece": 0.005281578176672332
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6873102962720536,
+            "2324": 0.6765930289695258,
+            "2425": 0.6850548833806288,
+            "2526": 0.6908006787528159,
+            "2627": 0.6987182179685576
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.007591793901439832,
+            "ci95": [
+              -0.0168386416655243,
+              0.0009432493597720217
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise"
+            ]
+          }
+        },
+        "logreg_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.686698850047063,
+            "brier": 0.4934559332027413,
+            "accuracy": 0.5536480686695279,
+            "precision_macro": 0.5223211346969943,
+            "recall_macro": 0.5155874583210749,
+            "f1_macro": 0.4917959253552474,
+            "ece": 0.015790936820758803
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6883078974331902,
+            "2324": 0.6776208100760998,
+            "2425": 0.688722488894283,
+            "2526": 0.6892740125198613,
+            "2627": 0.6949150464158145
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.006939338286942879,
+            "ci95": [
+              -0.01618080325299036,
+              0.001912822746267635
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise"
+            ]
+          }
+        },
+        "hgb_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6916719325625201,
+            "brier": 0.4982049099327833,
+            "accuracy": 0.5346413243408952,
+            "precision_macro": 0.5039137148186085,
+            "recall_macro": 0.5031381778954594,
+            "f1_macro": 0.48888509040192535,
+            "ece": 0.02958818488649157
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6976048188329099,
+            "2324": 0.6822942852973808,
+            "2425": 0.6934472725037755,
+            "2526": 0.6892808921619131,
+            "2627": 0.7032953909234967
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.001966255771485702,
+            "ci95": [
+              -0.013051296672295612,
+              0.008383207141456068
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior",
+              "does not beat the Poisson baseline by the required margin"
+            ]
+          }
+        },
+        "hgb_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6892963498326009,
+            "brier": 0.4960124371176638,
+            "accuracy": 0.5346413243408952,
+            "precision_macro": 0.5039137148186085,
+            "recall_macro": 0.5031381778954594,
+            "f1_macro": 0.48888509040192535,
+            "ece": 0.00864680908200953
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6922508430246147,
+            "2324": 0.6828777109872773,
+            "2425": 0.6913461881574073,
+            "2526": 0.6880790477360641,
+            "2627": 0.6968295829195462
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.004341838501405033,
+            "ci95": [
+              -0.014802922206040205,
+              0.005587456951933128
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise",
+              "does not beat the class-frequency prior"
+            ]
+          }
+        },
+        "random_forest_window_elo": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6867649277542998,
+            "brier": 0.49359190741700903,
+            "accuracy": 0.5481299816063765,
+            "precision_macro": 0.5195016816717472,
+            "recall_macro": 0.5151752660096107,
+            "f1_macro": 0.4995843215323944,
+            "ece": 0.017186815317881774
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6886245396053904,
+            "2324": 0.674625745096412,
+            "2425": 0.687308999752501,
+            "2526": 0.6926246422466323,
+            "2627": 0.6978597301863511
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.006873260579706022,
+            "ci95": [
+              -0.017317449601784968,
+              0.0029938135786700456
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise"
+            ]
+          }
+        },
+        "random_forest_window_elo+temperature": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6878279805380316,
+            "brier": 0.494565237116563,
+            "accuracy": 0.5481299816063765,
+            "precision_macro": 0.5195016816717472,
+            "recall_macro": 0.5151752660096107,
+            "f1_macro": 0.4995843215323944,
+            "ece": 0.005076421807821447
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6879485257642937,
+            "2324": 0.6784598274970898,
+            "2425": 0.6935997124755342,
+            "2526": 0.689621614118516,
+            "2627": 0.6926435596316174
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.0058102077959742105,
+            "ci95": [
+              -0.016186887956843945,
+              0.003987184729855469
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise"
+            ]
+          }
+        },
+        "ensemble_mean_of_3": {
+          "pooled": {
+            "n": 1631,
+            "log_loss": 0.6861289262554428,
+            "brier": 0.49300693338699003,
+            "accuracy": 0.5542611894543225,
+            "precision_macro": 0.5237410461165574,
+            "recall_macro": 0.5168102444346376,
+            "f1_macro": 0.49420790788959,
+            "ece": 0.011520006921536414
+          },
+          "log_loss_by_test_season": {
+            "2223": 0.6894432363522868,
+            "2324": 0.6755827590112794,
+            "2425": 0.6855968621123099,
+            "2526": 0.6894219839286434,
+            "2627": 0.6989271999689505
+          },
+          "vs_poisson_log_loss": {
+            "mean_diff": -0.007509262078562939,
+            "ci95": [
+              -0.017382564154212455,
+              0.0018237405229069672
+            ],
+            "significant": false
+          },
+          "gate": {
+            "passes": false,
+            "reasons": [
+              "improvement over the baseline is not statistically distinguishable from noise"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

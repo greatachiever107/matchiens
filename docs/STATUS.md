@@ -5,7 +5,7 @@ Last updated at the end of Stage 1 (foundation). Anything not listed as VERIFIED
 ## Verified (tests run in the build sandbox)
 - Node: `npm test` (model maths + 11 demo matches), `node server/engine.selftest.js` (engine client: auth header,
   error codes, timeout, request mapping, baseline fallback).
-- Python: `cd python-engine && python3 -m unittest discover -s tests` (14 tests): probabilities valid and sum to 1,
+- Python: `cd python-engine && python3 -m unittest discover -s tests` (25 tests): probabilities valid and sum to 1,
   no future-match leakage, unsupported sports never produce predictions, demo data blocked from training,
   deployment gates (a failing candidate never replaces the deployed model), registry persistence,
   and numerical parity (9 decimal places) between the Python Poisson baseline and the original JavaScript model.
@@ -17,9 +17,20 @@ Last updated at the end of Stage 1 (foundation). Anything not listed as VERIFIED
 - The whole React frontend (no `node_modules`, so `vite build` was never run).
 - Pinned versions in `requirements.txt` other than numpy/pandas/scipy/scikit-learn/joblib.
 
+## Stage 2 (football) so far
+- Free historical data: Football-Data.co.uk Premier League CSVs, 2018/19 to Dec 2026 (3,180 matches, 0 rejected, 0 duplicates).
+  Odds columns are never read. Raw files stay in python-engine/data/ (git-ignored; third-party data).
+- Leakage-safe feature table, walk-forward backtest (5 folds, 1,631 unseen matches), temperature calibration, metrics, paired bootstrap.
+- Result (1X2): Elo-based models beat the Poisson baseline by about 2.5% log loss, interval excludes zero. The
+  window-only models that the live engine can already compute do NOT beat it significantly. Elo needs a stored rating state
+  (history database) before it can be served, so no trained model is deployed.
+- BTTS and over/under 2.5: nothing beats the baseline or the base-rate prior. No model is offered for them.
+- Caveat: about 10 candidates were compared on the same test matches, so the best margin is optimistic until confirmed on new matches.
+- Refresh everything in one step: `python scripts/update_football_data.py` (downloads new results, validates, imports, re-runs the backtest; registers and deploys nothing).
+
 ## Not built yet
-- Stage 2: verified historical football data import, ML training (logistic regression, random forest, XGBoost,
-  LightGBM, CatBoost), chronological backtesting, prediction storage in Postgres.
+- Stage 2 remainder: serving a trained model (needs a stored team-rating history), XGBoost/LightGBM/CatBoost candidates
+  (not installed on the dev machine), football-data.org adapter for upcoming fixtures, prediction storage in Postgres.
 - Stage 3: basketball, tennis, esports, cricket, volleyball, rugby (each blocked on a data provider; see DATA_PROVIDERS.md).
 - Stage 4: ensembles, calibration, scheduled retraining.
 - Stage 5: user accounts UI (Supabase Auth), admin dashboard, prediction centre, statistics centre, charts.

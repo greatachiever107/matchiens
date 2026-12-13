@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createCache } from './cache.js';
 import { createApiFootball } from './apiFootball.js';
+import { createFootballData } from './footballData.js';
 import { demo } from './demo.js';
 import { analyseMatch } from './analysis.js';
 import { SPORTS, canPredict } from './sports.js';
@@ -13,9 +14,17 @@ import { createEngineClient, toEngineRequest, baselineFallback } from './engine.
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const KEY = (process.env.API_FOOTBALL_KEY || '').trim();
+const FD_TOKEN = (process.env.FOOTBALL_DATA_TOKEN || '').trim();
+// DATA_PROVIDER: 'football-data' | 'api-football' | 'auto' (default: football-data if its token is set, else API-Football, else demo)
+const WANT = (process.env.DATA_PROVIDER || 'auto').toLowerCase();
 const TIMEZONE = process.env.TIMEZONE || 'Africa/Nairobi';
 const PORT = Number(process.env.PORT) || 3001;
-const MODE = KEY ? 'live' : 'demo';
+const PROVIDER =
+  WANT === 'football-data' && FD_TOKEN ? 'football-data'
+  : WANT === 'api-football' && KEY ? 'api-football'
+  : WANT === 'auto' ? (FD_TOKEN ? 'football-data' : KEY ? 'api-football' : 'demo')
+  : 'demo';
+const MODE = PROVIDER === 'demo' ? 'demo' : 'live';
 
 const engine = createEngineClient({
   url: process.env.ENGINE_URL,
@@ -24,9 +33,12 @@ const engine = createEngineClient({
 });
 
 const cache = createCache(path.join(ROOT, '.cache', 'api-cache.json'));
-const live = KEY
-  ? createApiFootball({ key: KEY, cache, timezone: TIMEZONE, minGapMs: Number(process.env.MIN_REQUEST_GAP_MS) || 1200 })
-  : null;
+const live =
+  PROVIDER === 'football-data'
+    ? createFootballData({ token: FD_TOKEN, cache, timezone: TIMEZONE })
+    : PROVIDER === 'api-football'
+      ? createApiFootball({ key: KEY, cache, timezone: TIMEZONE, minGapMs: Number(process.env.MIN_REQUEST_GAP_MS) || 1200 })
+      : null;
 const source = live ?? demo;
 
 // Recent analyses, reused for 10 minutes so repeat views don't spend API quota.
@@ -105,7 +117,7 @@ app.use((req, res, next) => {
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 app.get('/api/status', (req, res) => {
-  res.json({ mode: MODE, timezone: TIMEZONE, today: today(), quota: live?.quota ?? null });
+  res.json({ mode: MODE, provider: PROVIDER, timezone: TIMEZONE, today: today(), quota: live?.quota ?? null });
 });
 
 // Sport registry: which sports exist and which have a verified data source.
@@ -187,6 +199,6 @@ app.use((err, req, res, next) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Matchiens API on http://localhost:${PORT} (${MODE} mode, ${TIMEZONE}, engine ${engine.enabled ? 'configured' : 'off: using built-in baseline'})`);
+  console.log(`Matchiens API on http://localhost:${PORT} (${PROVIDER}, ${TIMEZONE}, engine ${engine.enabled ? 'configured' : 'off: using built-in baseline'})`);
   if (MODE === 'demo') console.log('No API_FOOTBALL_KEY set: serving invented demo data.');
 });

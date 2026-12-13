@@ -106,7 +106,7 @@ import { analyseMatch } from '%s';
 const d = JSON.parse(process.argv[2]);
 const r = analyseMatch({ fixture: d.fixture, homeHistory: d.home, awayHistory: d.away, h2h: [] });
 console.log(JSON.stringify({ xg: r.model.xg, result: r.model.result, btts: r.model.probs.BTTS_Y, o25: r.model.probs['G_O2.5'] }));
-""" % (ROOT.parent / "server" / "analysis.js").as_posix()
+""" % (ROOT.parent / "server" / "analysis.js").as_uri()
         def conv(h):
             return [{"id": m["id"], "date": m["date"].isoformat(), "league": "t", "homeId": m["home_id"], "awayId": m["away_id"],
                      "homeName": "h", "awayName": "a", "homeGoals": m["home_goals"], "awayGoals": m["away_goals"], "stats": None} for m in h]
@@ -152,7 +152,7 @@ class DataValidationTests(unittest.TestCase):
 
 class DeploymentTests(unittest.TestCase):
     def make(self, **m):
-        metrics = {"log_loss": 0.95, "baseline_log_loss": 1.00, "ece": 0.02, "n_test": 500}
+        metrics = {"log_loss": 0.95, "baseline_log_loss": 1.00, "ece": 0.02, "n_test": 500, "diff_ci95_hi": -0.01, "prior_log_loss": 1.05}
         metrics.update(m)
         return ModelRecord(sport="football", target="match_result", algorithm="logreg", version="1.0.0",
                            training_dataset="test", training_period=("2020-01-01", "2024-01-01"),
@@ -173,7 +173,8 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(self.reg.deployed("football", "match_result").id, better.id)
 
     def test_gates(self):
-        for bad in (dict(n_test=50), dict(ece=0.2), dict(log_loss=1.01), dict(log_loss=0.999)):
+        for bad in (dict(n_test=50), dict(ece=0.2), dict(log_loss=1.01), dict(log_loss=0.999),
+                    dict(diff_ci95_hi=0.002), dict(log_loss=0.97, prior_log_loss=0.96)):
             rec = self.reg.register(self.make(**bad))
             self.assertFalse(self.reg.try_deploy(rec.id)[0], bad)
         demo = self.make()

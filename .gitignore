@@ -1,5 +1,9 @@
 node_modules
 dist
 .env
-var
 .cache
+var
+.venv
+__pycache__/
+*.zip
+.DS_Store

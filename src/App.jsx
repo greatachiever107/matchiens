@@ -72,7 +72,9 @@ export default function App() {
               ) : (
                 <span className="pill">
                   <Icon name="shield-check" size={16} />
-                  {status.quota?.remaining != null ? `${status.quota.remaining} of ${status.quota.limit} API calls left today` : 'Live data'}
+                  {status.quota?.remaining != null
+                    ? `${status.quota.remaining} of ${status.quota.limit} API calls left ${status.quota.unit === 'minute' ? 'this minute' : 'today'}`
+                    : 'Live data'}
                 </span>
               )}
             </div>

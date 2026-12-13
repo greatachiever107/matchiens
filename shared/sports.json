@@ -1,7 +1,7 @@
 {
   "_comment": "Single source of truth for supported sports. Read by Express (server/sports.js) and the Python engine. dataStatus: 'active' = a data provider is wired in; 'awaiting_provider' = interface planned, no verified data source yet, so NO predictions are generated. modelStatus: 'baseline' = statistical (non-trained) model; 'none' = no model; 'trained' is only set by the Python engine registry after a validated training run.",
   "sports": [
-    { "id": "football", "name": "Football", "icon": "football", "provider": "API-Football", "dataStatus": "active", "modelStatus": "baseline", "baselineModel": "Poisson goals model (rolling averages, not machine-learning trained)",
+    { "id": "football", "name": "Football", "icon": "football", "provider": "football-data.org (fixtures) and Football-Data.co.uk files (history)", "dataStatus": "active", "modelStatus": "baseline", "baselineModel": "Poisson goals model (rolling averages, not machine-learning trained)",
       "formats": [ {"id": "11v11", "name": "11-a-side", "dataStatus": "active"}, {"id": "7v7", "name": "7-a-side", "dataStatus": "awaiting_provider"}, {"id": "5v5", "name": "5-a-side", "dataStatus": "awaiting_provider"} ],
       "targets": ["match_result", "both_teams_to_score", "total_goals", "expected_goals", "scorelines"] },
     { "id": "basketball", "name": "Basketball", "icon": "activity", "dataStatus": "awaiting_provider", "modelStatus": "none",

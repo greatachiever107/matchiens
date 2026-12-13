@@ -23,6 +23,7 @@ class TeamForm:
     home: Split
     away: Split
     days_since_last: float | None
+    ppg: float | None = None          # points per game (3 win, 1 draw) over the window
 
 
 def _split(rows: list[tuple[bool, int, int]]) -> Split:
@@ -42,12 +43,14 @@ def team_form(team_id, history: list[dict], kickoff: datetime, match_id=None, li
         is_home = m["home_id"] == team_id
         rows.append((is_home, m["home_goals"] if is_home else m["away_goals"], m["away_goals"] if is_home else m["home_goals"]))
     rest = (kickoff - played[0]["date"]).total_seconds() / 86400 if played else None
+    pts = [3 if r[1] > r[2] else 1 if r[1] == r[2] else 0 for r in rows]
     return TeamForm(
         games=len(rows),
         overall=_split(rows),
         home=_split([r for r in rows if r[0]]),
         away=_split([r for r in rows if not r[0]]),
         days_since_last=rest,
+        ppg=mean(pts),
     )
 
 

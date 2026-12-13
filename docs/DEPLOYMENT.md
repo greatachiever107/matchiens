@@ -1,5 +1,16 @@
 # Deployment
 
+## Quick path: website on Vercel, API on Render (free plans, no engine or Supabase yet)
+1. Put the project on GitHub (private repo is fine). `.env`, `node_modules`, `.venv`, data files and zips are git-ignored.
+2. Render: New > Blueprint > pick the repo. Set `FOOTBALL_DATA_TOKEN`; leave `ALLOWED_ORIGINS` for step 4. Wait for the
+   deploy and note the URL (https://matchiens-api.onrender.com or similar). Check `<url>/api/health` returns `{"ok":true}`.
+3. Vercel: Add New > Project > pick the repo. Framework Vite is detected. Add the environment variable
+   `VITE_API_URL` = the Render URL (no trailing slash) and deploy. Vite bakes this in at build time, so changing it later needs a redeploy.
+4. Back in Render, set `ALLOWED_ORIGINS` to your Vercel URL (no trailing slash). Render redeploys. Without this the browser blocks the API.
+Free-plan behaviour: Render sleeps after about 15 minutes idle, so the first visit afterwards can take up to a minute, and its
+disk (the API cache) is wiped on sleep and redeploys. Vercel preview URLs are not in ALLOWED_ORIGINS, so only the production URL works.
+
+
 ```
 Browser (Vercel) -> Express API (Render) -> Python engine (Render, Docker) -> Supabase Postgres
                          |                        ^

@@ -26,6 +26,8 @@ class DeploymentPolicy:
     min_relative_logloss_improvement: float = 0.005   # candidate must cut log loss by >= 0.5%
     max_calibration_error: float = 0.05               # expected calibration error ceiling
     require_chronological_split: bool = True
+    require_significant_improvement: bool = True      # paired-bootstrap 95% interval of the log-loss gap must exclude zero
+    must_beat_class_prior: bool = True                # must also beat 'always predict the base rates'
 
 
 @dataclass
@@ -59,8 +61,16 @@ def evaluate_candidate(c: ModelRecord, current: ModelRecord | None, p: Deploymen
     for key in ("log_loss", "ece", "n_test", "baseline_log_loss"):
         if m.get(key) is None:
             fails.append(f"missing metric '{key}'")
+    if p.require_significant_improvement and m.get("diff_ci95_hi") is None:
+        fails.append("missing metric 'diff_ci95_hi' (bootstrap interval vs baseline)")
+    if p.must_beat_class_prior and m.get("prior_log_loss") is None:
+        fails.append("missing metric 'prior_log_loss'")
     if fails:
         return False, fails
+    if p.require_significant_improvement and m["diff_ci95_hi"] >= 0:
+        fails.append("improvement over the baseline is not statistically distinguishable from noise")
+    if p.must_beat_class_prior and m["log_loss"] >= m["prior_log_loss"]:
+        fails.append("does not beat the class-frequency prior")
     if m["n_test"] < p.min_test_matches:
         fails.append(f"only {m['n_test']} unseen test matches (need {p.min_test_matches})")
     if m["ece"] > p.max_calibration_error:

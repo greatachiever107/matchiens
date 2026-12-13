@@ -1,5 +1,14 @@
 # Deployment
 
+## Applying a new zip and deploying it in one command (Windows)
+```powershell
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1 -NoPush   # merge + build + test, nothing committed
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1           # merge + test + commit + push (triggers Render and Vercel)
+```
+It refuses to run on uncommitted changes, never touches `.env`, `.venv`, `node_modules` or data, and refuses to commit
+secrets, packages, data files or zips. Undo a bad update with `git restore . ; git clean -fd` before it is pushed, or
+`git revert HEAD` after.
+
 ## Quick path: website on Vercel, API on Render (free plans, no engine or Supabase yet)
 1. Put the project on GitHub (private repo is fine). `.env`, `node_modules`, `.venv`, data files and zips are git-ignored.
 2. Render: New > Blueprint > pick the repo. Set `FOOTBALL_DATA_TOKEN`; leave `ALLOWED_ORIGINS` for step 4. Wait for the

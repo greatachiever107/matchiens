@@ -4,7 +4,8 @@ import { addDays, localISO, longDate, time, LIVE, FINISHED } from './format.js';
 import Icon from './Icon.jsx';
 
 // API-Football league ids shown first: big European leagues and cups, then the rest.
-const TOP_LEAGUES = [2, 3, 848, 39, 140, 135, 78, 61, 1, 4, 9, 88, 94, 40, 203, 144, 253, 307, 71, 128];
+// Competition ids from both providers: football-data.org (2001 Champions League, 2021 Premier League, ...) then API-Football.
+const TOP_LEAGUES = [2001, 2021, 2014, 2019, 2002, 2015, 2003, 2017, 2016, 2013, 2018, 2000, 2, 3, 848, 39, 140, 135, 78, 61, 1, 4, 9, 88, 94, 40, 203, 144, 253, 307, 71, 128];
 const FAVOURITE_COUNTRIES = ['Kenya'];
 
 function leagueRank(lg) {

@@ -1,7 +1,7 @@
 var/
 __pycache__/
 .env
-data/
-reports/
+/data/
+/reports/
 .venv/
 *.zip

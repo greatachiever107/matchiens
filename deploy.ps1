@@ -32,7 +32,7 @@ function Run($label, [scriptblock]$cmd) {
 }
 
 # Files that must never be committed, whatever happens.
-$forbidden = '(^|/)\.env$|(^|/)\.venv/|(^|/)node_modules/|(^|/)data/|\.zip$|\.pem$|\.key$'
+$forbidden = '(^|/)\.env$|(^|/)\.venv/|(^|/)node_modules/|^python-engine/(data|reports|var)/|\.zip$|\.pem$|\.key$'
 
 Step "Checking setup"
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) { Fail "git is not installed." }

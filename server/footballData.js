@@ -98,8 +98,8 @@ export function createFootballData({
         flag: m.area?.flag ?? null, season: m.season?.startDate ? Number(m.season.startDate.slice(0, 4)) : null,
         round: m.matchday ? `Matchday ${m.matchday}` : m.stage ?? null,
       },
-      home: { id: m.homeTeam.id, name: m.homeTeam.shortName || m.homeTeam.name, logo: m.homeTeam.crest ?? null },
-      away: { id: m.awayTeam.id, name: m.awayTeam.shortName || m.awayTeam.name, logo: m.awayTeam.crest ?? null },
+      home: { id: m.homeTeam.id, name: m.homeTeam.shortName || m.homeTeam.name, fullName: m.homeTeam.name, logo: m.homeTeam.crest ?? null },
+      away: { id: m.awayTeam.id, name: m.awayTeam.shortName || m.awayTeam.name, fullName: m.awayTeam.name, logo: m.awayTeam.crest ?? null },
       goals: { home: m.score?.fullTime?.home ?? null, away: m.score?.fullTime?.away ?? null },
     };
   };

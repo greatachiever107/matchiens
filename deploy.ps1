@@ -69,9 +69,18 @@ try {
   $src = $pkg.DirectoryName
 
   Step "Merging files into the project"
-  & robocopy $src $root /E /XD node_modules .venv .git data reports var .cache dist __pycache__ /XF .env *.zip deploy.ps1 /NFL /NDL /NJH /NJS /NP | Out-Null
+  # Skip generic folders anywhere, but the data/reports/var folders only at python-engine level: python-engine\app\data is CODE.
+  $skipDirs = @("node_modules", ".venv", ".git", "dist", "__pycache__", ".cache")
+  foreach ($base in @($root, $src)) {
+    foreach ($d in @("data", "reports", "var")) { $skipDirs += (Join-Path $base (Join-Path "python-engine" $d)) }
+  }
+  & robocopy $src $root /E /XD $skipDirs /XF .env *.zip deploy.ps1 /NFL /NDL /NJH /NJS /NP | Out-Null
   if ($LASTEXITCODE -ge 8) { Fail "File copy failed (robocopy exit code $LASTEXITCODE)." }
   $global:LASTEXITCODE = 0
+  $newScript = Join-Path $src "deploy.ps1"
+  if ((Test-Path $newScript) -and ((Get-FileHash $newScript).Hash -ne (Get-FileHash (Join-Path $root "deploy.ps1")).Hash)) {
+    Write-Host "NOTE: this zip contains a newer deploy.ps1 (not applied automatically). After this run: Copy-Item `"$newScript`" .\deploy.ps1" -ForegroundColor Yellow
+  }
 
   if (-not $SkipTests) {
     Step "Installing packages and building the website"

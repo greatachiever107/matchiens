@@ -46,8 +46,8 @@ class Spec:
 def candidate_specs() -> list[Spec]:
     lr = lambda C: make_pipeline(StandardScaler(), LogisticRegression(C=C, max_iter=3000))  # noqa: E731
     return [
-        Spec("logreg_window", WINDOW_FEATURES, [{"C": c} for c in (0.01, 0.03, 0.1, 0.3, 1.0)], lambda C: lr(C)),
-        Spec("logreg_window_elo", BOTH, [{"C": c} for c in (0.01, 0.03, 0.1, 0.3, 1.0)], lambda C: lr(C)),
+        Spec("logreg_window", WINDOW_FEATURES, [{"C": c} for c in (0.0005, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0)], lambda C: lr(C)),
+        Spec("logreg_window_elo", BOTH, [{"C": c} for c in (0.0005, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0)], lambda C: lr(C)),
         Spec("hgb_window_elo", BOTH, [{"max_depth": d, "learning_rate": r} for d in (2, 3) for r in (0.03, 0.08)],
              lambda max_depth, learning_rate: HistGradientBoostingClassifier(
                  max_depth=max_depth, learning_rate=learning_rate, max_iter=150, l2_regularization=1.0, random_state=0)),

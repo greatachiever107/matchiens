@@ -130,7 +130,7 @@ function Scoreboard({ data }) {
           <FormStrip form={data.away.form} />
         </div>
       </div>
-      {model && <ResultBar model={model} f={f} />}
+      {(model || data.trained?.status === 'ok') && <ResultBar model={model} trained={data.trained} f={f} />}
       <p className="board-foot">
         {f.venue && <span>{f.venue}</span>}
         {f.referee && <span>Referee {f.referee}</span>}
@@ -153,8 +153,9 @@ function FormStrip({ form }) {
   );
 }
 
-function ResultBar({ model, f }) {
-  const { home, draw, away } = model.result;
+function ResultBar({ model, trained, f }) {
+  const useTrained = trained?.status === 'ok';
+  const { home, draw, away } = useTrained ? trained.probs : model.result;
   return (
     <div className="result">
       <div className="result-bar" role="img" aria-label={`${f.home.name} ${pct(home)}, draw ${pct(draw)}, ${f.away.name} ${pct(away)}`}>
@@ -167,7 +168,31 @@ function ResultBar({ model, f }) {
         <span><b>{pct(draw)}</b> draw</span>
         <span><b>{pct(away)}</b> away win</span>
       </div>
+      <ModelNote trained={trained} />
     </div>
+  );
+}
+
+// Says plainly which model produced the headline numbers, and what is known about how good it is.
+function ModelNote({ trained }) {
+  if (trained?.status === 'ok') {
+    const m = trained.model;
+    return (
+      <p className="model-note">
+        <b>Trained model v{m.version}</b> (logistic regression on past Premier League matches). On {m.evaluation.nTest.toLocaleString()} past
+        matches it had not seen, its log loss was {m.evaluation.logLoss.toFixed(3)} against {m.evaluation.baselineLogLoss.toFixed(3)} for the simple
+        goals model (lower is better). Team ratings as of {m.ratingsAsOf}. A statistical estimate, not a guarantee. The goal-based figures below (expected goals, both teams to score, over/under) still come from the simple goals model.
+        {trained.factors?.length > 0 && (
+          <span className="model-factors"> Main drivers: {trained.factors.map((x) => `${x.label.toLowerCase()} (${x.favours})`).join('; ')}.</span>
+        )}
+      </p>
+    );
+  }
+  return (
+    <p className="model-note muted">
+      Simple goals model (Poisson baseline), not a trained model and not yet validated.
+      {trained?.reason ? ` ${trained.reason}` : ''} The headline numbers are a statistical estimate, not a guarantee.
+    </p>
   );
 }
 

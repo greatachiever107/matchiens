@@ -321,3 +321,7 @@ main { flex: 1; }
   .page { padding: 20px 14px 40px; }
 }
 html, body { overflow-x: hidden; }
+
+.model-note { margin: 12px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); max-width: 70ch; }
+.model-note b { color: var(--ink); }
+.model-factors { display: block; margin-top: 4px; }

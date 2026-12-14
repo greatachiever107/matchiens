@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { createCache } from './cache.js';
 import { createApiFootball } from './apiFootball.js';
 import { createFootballData } from './footballData.js';
+import { loadModel, trainedPrediction } from './footballModel.js';
 import { demo } from './demo.js';
 import { analyseMatch } from './analysis.js';
 import { SPORTS, canPredict } from './sports.js';
@@ -25,6 +26,9 @@ const PROVIDER =
   : WANT === 'auto' ? (FD_TOKEN ? 'football-data' : KEY ? 'api-football' : 'demo')
   : 'demo';
 const MODE = PROVIDER === 'demo' ? 'demo' : 'live';
+
+// Trained football model (JSON artifact). If the file is missing, everything silently falls back to the baseline.
+const footballModel = loadModel();
 
 const engine = createEngineClient({
   url: process.env.ENGINE_URL,
@@ -157,7 +161,7 @@ app.get('/api/fixtures', async (req, res, next) => {
 app.get(['/api/match/:id', '/api/matches/:id', '/api/matches/:id/analysis'], async (req, res, next) => {
   try {
     const entry = await getAnalysis(req, res);
-    if (entry) res.json(entry.result);
+    if (entry) res.json({ ...entry.result, trained: trainedPrediction(entry.raw, footballModel) });
   } catch (e) {
     next(e);
   }
@@ -173,6 +177,20 @@ app.get('/api/matches/:id/prediction', async (req, res, next) => {
     }
     const entry = await getAnalysis(req, res);
     if (!entry) return;
+    const trained = sport === 'football' ? trainedPrediction(entry.raw, footballModel) : null;
+    if (trained?.status === 'ok') {
+      const base = baselineFallback(entry.result, entry.raw, 'trained model used');
+      return res.json({
+        status: 'ok', sport, competition: base.competition, match_id: base.match_id, home_team: base.home_team, away_team: base.away_team,
+        data_source: base.data_source, generated_at: new Date().toISOString(), served_by: 'express_model',
+        prediction: { home_win: trained.probs.home, draw: trained.probs.draw, away_win: trained.probs.away },
+        // Goal markets still come from the Poisson baseline; no trained model beat it for these in backtesting.
+        baseline_markets: base.prediction ?? null,
+        confidence: { calibration_status: 'validated', data_quality: trained.sample.home >= 8 && trained.sample.away >= 8 ? 'good' : 'fair', sample_matches: trained.sample },
+        model: { name: trained.model.name, version: trained.model.version, kind: 'trained', trained: true },
+        explanation: trained.factors.map((f) => `${f.label} favours the ${f.favours} side.`),
+      });
+    }
     try {
       const out = await engine.predict(toEngineRequest(entry.raw, sport));
       return res.json({ ...out, served_by: 'engine' });

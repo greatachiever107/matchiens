@@ -31,6 +31,5 @@ Last updated 14 December 2026. Anything not listed as verified has not been run.
 - The Python FastAPI service, database models, migrations and Dockerfile.
 
 ## Known gaps
-- `/api/model-performance` still says no trained model exists. It needs to report the model above.
 - The model file's caveat says live predictions are tracked. They are not.
 - Prediction storage (needs Supabase), user accounts, admin dashboard, other sports, XGBoost-style candidates.

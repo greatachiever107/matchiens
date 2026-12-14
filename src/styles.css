@@ -325,3 +325,7 @@ html, body { overflow-x: hidden; }
 .model-note { margin: 12px 0 0; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); max-width: 70ch; }
 .model-note b { color: var(--ink); }
 .model-factors { display: block; margin-top: 4px; }
+
+.metrics { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; margin: 12px 0; font-size: 0.875rem; }
+.metrics dt { color: var(--muted); }
+.metrics dd { margin: 0; text-align: right; font-weight: 600; }

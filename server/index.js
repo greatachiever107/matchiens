@@ -129,21 +129,26 @@ app.get('/api/sports', (req, res) => {
   res.json({ sports: SPORTS.map((s) => ({ ...s, dataStatus: s.id === 'football' && MODE === 'demo' ? 'demo' : s.dataStatus })) });
 });
 
-// Model performance. No machine-learning model has been trained and validated yet, so this
-// reports exactly that: the football baseline is a statistical model with no evaluation record.
-// Once the Python engine has validated models, this will proxy its registry instead.
+// Model performance. The trained football model runs inside Express, so its backtest record comes from
+// its own artifact. Models from the Python engine are added when that service is connected.
+function localModels() {
+  if (footballModel?.evaluation) {
+    const { name, version, competition, evaluation, training } = footballModel;
+    return [{ sport: 'football', name, version, competition, kind: 'trained', trained: true, evaluation, historyThrough: training?.history_through ?? null }];
+  }
+  return SPORTS.filter((s) => s.modelStatus !== 'none').map((s) => ({ sport: s.id, name: s.baselineModel, kind: 'baseline', trained: false, evaluation: null }));
+}
+
 app.get('/api/model-performance', async (req, res) => {
+  const note = footballModel?.evaluation
+    ? 'These figures come from a backtest on past matches. Live predictions are not stored yet, so they have not been confirmed on new matches.'
+    : 'No trained model has an evaluation record yet.';
+  const base = { generatedAt: new Date().toISOString(), note };
   try {
     const perf = await engine.performance();
-    return res.json({ generatedAt: new Date().toISOString(), engine: { connected: true }, ...perf });
+    return res.json({ ...perf, ...base, engine: { connected: true }, models: [...localModels(), ...(perf.models ?? [])] });
   } catch (e) {
-    // Engine not connected: report exactly what exists. No trained model means no evaluation record.
-    res.json({
-      generatedAt: new Date().toISOString(),
-      engine: { connected: false, reason: e.code === 'disabled' ? 'Python prediction engine not configured (ENGINE_URL).' : e.message },
-      models: SPORTS.filter((s) => s.modelStatus !== 'none').map((s) => ({ sport: s.id, name: s.baselineModel, kind: 'baseline', trained: false, evaluation: null })),
-      note: 'No trained model has an evaluation record yet. Accuracy, log loss and Brier score appear here only after a model is trained and backtested on verified historical data.',
-    });
+    res.json({ ...base, engine: { connected: false, reason: e.code === 'disabled' ? 'Python prediction engine not configured (ENGINE_URL).' : e.message }, models: localModels() });
   }
 });
 
